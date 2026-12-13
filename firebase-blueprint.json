@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Editable personal branding, biography, skills, software, and social links.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "object" },
+        "professionalTitle": { "type": "object" },
+        "shortIntro": { "type": "object" },
+        "biography": { "type": "object" },
+        "detailedJourney": { "type": "object" },
+        "profileImageUrl": { "type": "string", "maxLength": 2048 },
+        "aboutImageUrl": { "type": "string", "maxLength": 2048 },
+        "yearsOfExperience": { "type": "number" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "whatsapp": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["fullName", "professionalTitle", "email"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Dynamic portfolio category supporting IMAGE, VIDEO, or MIXED content types.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "object" },
+        "description": { "type": "object" },
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 120 },
+        "contentType": { "type": "string", "enum": ["IMAGE", "VIDEO", "MIXED"] },
+        "thumbnailUrl": { "type": "string", "maxLength": 2048 },
+        "order": { "type": "number" },
+        "isVisible": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "viewCount": { "type": "number" }
+      },
+      "required": ["name", "slug", "contentType", "isVisible"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Creative portfolio project supporting localized text, galleries, videos, and rating summaries.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 140 },
+        "title": { "type": "object" },
+        "shortDescription": { "type": "object" },
+        "fullDescription": { "type": "object" },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "mediaType": { "type": "string", "enum": ["IMAGE", "VIDEO"] },
+        "coverImageUrl": { "type": "string", "maxLength": 2048 },
+        "isPublished": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "ratingsEnabled": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "viewCount": { "type": "number" }
+      },
+      "required": ["slug", "title", "categoryId", "mediaType", "isPublished"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Visitor rating submitted and aggregated via trusted Cloud Function.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 128 },
+        "score": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 500 },
+        "isHidden": { "type": "boolean" },
+        "isFlagged": { "type": "boolean" }
+      },
+      "required": ["projectId", "score", "isHidden"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private contact inquiry submitted via validated Cloud Function.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["unread", "read", "archived"] }
+      },
+      "required": ["name", "email", "subject", "message", "status"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site metadata, home section ordering, maintenance mode, and active theme.",
+      "type": "object",
+      "properties": {
+        "defaultLanguage": { "type": "string", "enum": ["en", "ar"] },
+        "maintenanceMode": { "type": "boolean" },
+        "analyticsEnabled": { "type": "boolean" },
+        "activeThemeId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["defaultLanguage", "maintenanceMode", "activeThemeId"]
+    },
+    "ThemePreset": {
+      "title": "ThemePreset",
+      "description": "Named CSS variable theme token configuration.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "tokens": { "type": "object" }
+      },
+      "required": ["name", "tokens"]
+    },
+    "AnalyticsSummary": {
+      "title": "AnalyticsSummary",
+      "description": "Aggregated website and project engagement metrics.",
+      "type": "object",
+      "properties": {
+        "totalWebsiteViews": { "type": "number" },
+        "uniqueVisitors": { "type": "number" },
+        "totalProjectViews": { "type": "number" }
+      }
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Admin audit trail of dashboard updates.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string", "maxLength": 100 },
+        "detail": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["action", "detail"]
+    }
+  },
+  "firestore": {
+    "/profile/{docId}": { "schema": { "$ref": "#/entities/Profile" }, "description": "Public portfolio profile" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Portfolio categories" },
+    "/projects/{projectId}": { "schema": { "$ref": "#/entities/Project" }, "description": "Portfolio projects" },
+    "/ratings/{ratingId}": { "schema": { "$ref": "#/entities/Rating" }, "description": "Project ratings" },
+    "/messages/{messageId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Private contact messages" },
+    "/settings/{docId}": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Site settings" },
+    "/themes/{themeId}": { "schema": { "$ref": "#/entities/ThemePreset" }, "description": "Saved color themes" },
+    "/analytics/{docId}": { "schema": { "$ref": "#/entities/AnalyticsSummary" }, "description": "Analytics metrics" },
+    "/activityLogs/{logId}": { "schema": { "$ref": "#/entities/ActivityLog" }, "description": "Admin activity logs" }
+  }
+}

@@ -1,0 +1,101 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidProject(data) {
+      return data.slug is string && data.slug.size() > 0 && data.slug.size() <= 140
+        && data.title is map && data.title.en is string && data.title.en.size() <= 200
+        && data.categoryId is string && data.categoryId.size() > 0 && data.categoryId.size() <= 128
+        && data.mediaType in ['IMAGE', 'VIDEO']
+        && data.isPublished is bool
+        && data.isFeatured is bool
+        && data.ratingsEnabled is bool;
+    }
+
+    function isValidCategory(data) {
+      return data.name is map && data.name.en is string && data.name.en.size() <= 160
+        && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120
+        && data.contentType in ['IMAGE', 'VIDEO', 'MIXED']
+        && data.isVisible is bool
+        && data.isFeatured is bool;
+    }
+
+    match /profile/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if false;
+      allow write: if isAdmin() && isValidId(docId);
+    }
+
+    match /settings/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if false;
+      allow write: if isAdmin() && isValidId(docId);
+    }
+
+    match /themes/{themeId} {
+      allow get: if isValidId(themeId);
+      allow list: if true;
+      allow write: if isAdmin() && isValidId(themeId);
+    }
+
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && (resource.data.isVisible == true || isAdmin());
+      allow list: if resource.data.isVisible == true || isAdmin();
+      allow create, update: if isAdmin() && isValidId(categoryId) && isValidCategory(request.resource.data);
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (resource.data.isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create, update: if isAdmin() && isValidId(projectId) && isValidProject(request.resource.data);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    match /ratings/{ratingId} {
+      allow get: if isValidId(ratingId) && (resource.data.isHidden == false || isAdmin());
+      allow list: if resource.data.isHidden == false || isAdmin();
+      allow create, update, delete: if isAdmin() && isValidId(ratingId);
+    }
+
+    match /messages/{messageId} {
+      allow get, update, delete: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+      allow create: if false;
+    }
+
+    match /analytics/{docId} {
+      allow get: if isAdmin() && isValidId(docId);
+      allow list: if isAdmin();
+      allow write: if false;
+    }
+
+    match /activityLogs/{logId} {
+      allow get, write: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow list, write: if isAdmin();
+    }
+  }
+}

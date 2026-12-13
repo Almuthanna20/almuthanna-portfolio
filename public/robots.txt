@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /studio-portal
+
+Sitemap: /sitemap.xml

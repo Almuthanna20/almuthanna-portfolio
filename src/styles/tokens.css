@@ -1,0 +1,47 @@
+:root {
+  /* Core Brand Color Identity (Synced dynamically by ThemeContext) */
+  --color-primary: #135213;
+  --color-primary-dark: #123b19;
+  --color-primary-shadow: #0c290c;
+  --color-secondary: #006400;
+  --color-accent: #ffa500;
+  --color-background: #111822;
+  --color-surface: #161f2c;
+  --color-card-featured: #ffa500;
+  --color-card-highlight: #006400;
+  --color-card-archive: #cecdcd;
+  --color-text: #ffffff;
+  --color-text-dark: #111822;
+  --color-muted: #9aa6b8;
+  --color-footer-muted: #8b97a8;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-button: #ffa500;
+  --color-button-text: #000000;
+  --color-button-hover: #ffffff;
+  --color-navigation: rgba(17, 24, 34, 0.84);
+  --color-footer: #080b0f;
+  --color-rating-star: #ffc107;
+
+  /* Editorial Typography & Soft Cohesive Radius System */
+  --font-display: 'Bricolage Grotesque', 'IBM Plex Sans Arabic', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'IBM Plex Sans Arabic', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+
+  --container-max: 1320px;
+  --radius-hero: 26px;
+  --radius-editorial: 20px;
+  --radius-frame: 22px;
+  --radius-card: 18px;
+  --radius-supporting: 14px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+  --radius-btn: 999px;
+
+  --shadow-editorial: 0 28px 64px -22px rgba(0, 0, 0, 0.52);
+  --shadow-card: 0 14px 34px -16px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 24px 52px -18px rgba(0, 0, 0, 0.5);
+  --hover-duration: 0.3s;
+  --hover-easing: ease;
+  --transition-base: 0.3s ease;
+  --transition-hover: 0.3s ease;
+}
